@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoKomis Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1A56DB;--blue-light:#EBF2FF;--blue-dark:#1240A8;
+  --green:#0E7C41;--green-light:#EDFBF3;
+  --gray-900:#111827;--gray-700:#374151;--gray-500:#6B7280;--gray-300:#D1D5DB;--gray-100:#F3F4F6;--gray-50:#F9FAFB;
+  --white:#FFFFFF;--orange:#D44B00;--orange-light:#FEF3EC;
+  --radius:12px;--radius-sm:8px;--radius-lg:16px;--radius-xl:24px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--white);color:var(--gray-900);line-height:1.6;font-size:16px}
+
+/* NAV */
+.nav{background:var(--white);border-bottom:1.5px solid var(--gray-100);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;position:sticky;top:0;z-index:100}
+.logo{font-size:1.25rem;font-weight:800;color:var(--gray-900);text-decoration:none}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{text-decoration:none;color:var(--gray-700);font-size:0.95rem;font-weight:500}
+.nav-links a:hover{color:var(--blue)}
+.nav-btn{background:var(--blue);color:var(--white);padding:0.65rem 1.4rem;border-radius:var(--radius-sm);font-weight:600;font-size:0.9rem;text-decoration:none;transition:background 0.18s}
+.nav-btn:hover{background:var(--blue-dark);color:var(--white) !important}
+
+/* HERO */
+.hero{background:var(--gray-50);padding:5rem 5% 4rem}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--blue-light);color:var(--blue-dark);font-size:0.8rem;font-weight:600;padding:0.4rem 0.9rem;border-radius:100px;margin-bottom:1.25rem}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+h1{font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:800;line-height:1.15;color:var(--gray-900);margin-bottom:1.1rem;letter-spacing:-0.02em}
+h1 strong{color:var(--blue)}
+.hero-desc{font-size:1.1rem;color:var(--gray-500);line-height:1.75;margin-bottom:2rem;max-width:500px}
+.hero-btns{display:flex;gap:0.9rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 1.75rem;border-radius:var(--radius-sm);font-weight:600;font-size:1rem;text-decoration:none;border:none;cursor:pointer;transition:all 0.18s;font-family:'Plus Jakarta Sans',sans-serif}
+.btn-blue{background:var(--blue);color:var(--white)}
+.btn-blue:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.btn-ghost{background:var(--white);color:var(--gray-700);border:1.5px solid var(--gray-300)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.trust-row{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:0.45rem;font-size:0.85rem;color:var(--gray-500)}
+.trust-item svg{width:16px;height:16px;flex-shrink:0}
+.trust-sep{width:1px;height:20px;background:var(--gray-300)}
+
+/* Hero card */
+.hero-card{background:var(--white);border-radius:var(--radius-lg);border:1.5px solid var(--gray-100);padding:1.75rem;box-shadow:0 4px 24px rgba(0,0,0,0.06)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.card-header-title{font-weight:700;font-size:1rem;color:var(--gray-900)}
+.badge-green{background:var(--green-light);color:var(--green);font-size:0.75rem;font-weight:600;padding:0.25rem 0.65rem;border-radius:100px}
+.car-list{display:flex;flex-direction:column;gap:0.75rem}
+.car-item{display:flex;gap:1rem;align-items:center;padding:0.85rem 1rem;background:var(--gray-50);border-radius:var(--radius-sm);border:1px solid var(--gray-100)}
+.car-ico{width:42px;height:42px;background:var(--blue-light);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.car-ico svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:1.5}
+.car-info{flex:1}
+.car-name{font-weight:600;font-size:0.9rem;color:var(--gray-900)}
+.car-meta{font-size:0.8rem;color:var(--gray-500);margin-top:1px}
+.car-price{font-weight:700;font-size:0.95rem;color:var(--blue)}
+.card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin-top:1.25rem}
+.cstat{background:var(--gray-50);border-radius:var(--radius-sm);padding:0.75rem;text-align:center}
+.cstat-num{font-weight:800;font-size:1.4rem;color:var(--gray-900);line-height:1}
+.cstat-lbl{font-size:0.7rem;color:var(--gray-500);margin-top:2px}
+
+/* SERVICES */
+.services{padding:5rem 5%;background:var(--white)}
+.section-head{max-width:1100px;margin:0 auto 2.5rem}
+.section-tag{display:inline-block;background:var(--blue-light);color:var(--blue-dark);font-size:0.78rem;font-weight:600;padding:0.3rem 0.8rem;border-radius:100px;margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.05em}
+h2{font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;letter-spacing:-0.02em;line-height:1.2;margin-bottom:0.5rem}
+.section-sub{font-size:1rem;color:var(--gray-500);max-width:560px;line-height:1.7}
+.services-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.svc{background:var(--gray-50);border-radius:var(--radius-lg);padding:2rem 1.75rem;border:1.5px solid transparent;transition:all 0.2s;cursor:default}
+.svc:hover{background:var(--blue-light);border-color:#B5D4F4}
+.svc-icon{width:52px;height:52px;background:var(--white);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem;border:1.5px solid var(--gray-200)}
+.svc-icon svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:1.6}
+.svc h3{font-size:1.1rem;font-weight:700;margin-bottom:0.6rem;color:var(--gray-900)}
+.svc p{font-size:0.9rem;color:var(--gray-500);line-height:1.7}
+.svc-link{display:inline-flex;align-items:center;gap:0.3rem;margin-top:1rem;font-size:0.85rem;font-weight:600;color:var(--blue);text-decoration:none}
+.svc-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* STEPS */
+.steps-sec{background:var(--gray-50);padding:5rem 5%;border-top:1.5px solid var(--gray-100);border-bottom:1.5px solid var(--gray-100)}
+.steps-inner{max-width:1100px;margin:0 auto}
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:2.5rem;position:relative}
+.steps-grid::before{content:'';position:absolute;top:28px;left:12.5%;right:12.5%;height:2px;background:var(--gray-200);z-index:0}
+.step-item{text-align:center;padding:0 1rem;position:relative;z-index:1}
+.step-circle{width:56px;height:56px;border-radius:50%;background:var(--white);border:2px solid var(--gray-300);display:flex;align-items:center;justify-content:center;margin:0 auto 1.1rem;font-weight:800;font-size:1.1rem;color:var(--gray-400);transition:all 0.2s}
+.step-item.done .step-circle{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.step-item h4{font-size:0.92rem;font-weight:700;color:var(--gray-900);margin-bottom:0.35rem}
+.step-item p{font-size:0.82rem;color:var(--gray-500);line-height:1.6}
+.step-badge{display:inline-block;margin-top:0.5rem;background:var(--green-light);color:var(--green);font-size:0.7rem;font-weight:600;padding:0.2rem 0.5rem;border-radius:100px}
+
+/* WHY */
+.why{padding:5rem 5%;background:var(--white)}
+.why-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.why-list{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.why-item{display:flex;gap:1rem;padding:1.25rem;border-radius:var(--radius-sm);border:1.5px solid var(--gray-100);background:var(--gray-50);transition:all 0.2s}
+.why-item:hover{border-color:#B5D4F4;background:var(--blue-light)}
+.why-item-icon{width:40px;height:40px;flex-shrink:0;background:var(--blue-light);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center}
+.why-item-icon svg{width:20px;height:20px;stroke:var(--blue);fill:none;stroke-width:1.6}
+.why-item h4{font-size:0.95rem;font-weight:700;color:var(--gray-900);margin-bottom:0.2rem}
+.why-item p{font-size:0.85rem;color:var(--gray-500);line-height:1.6}
+.why-panel{background:var(--gray-50);border-radius:var(--radius-lg);padding:2rem;border:1.5px solid var(--gray-100)}
+.rating-row{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem}
+.stars{display:flex;gap:3px}
+.star{width:20px;height:20px;background:var(--orange);border-radius:3px;display:flex;align-items:center;justify-content:center}
+.star svg{width:12px;height:12px;fill:white;stroke:none}
+.rating-num{font-size:2rem;font-weight:800;color:var(--gray-900)}
+.rating-sub{font-size:0.82rem;color:var(--gray-500)}
+.review-list{display:flex;flex-direction:column;gap:0.85rem}
+.review{background:var(--white);border-radius:var(--radius-sm);padding:1rem 1.1rem;border:1px solid var(--gray-100)}
+.review-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem}
+.reviewer{font-weight:600;font-size:0.88rem;color:var(--gray-900)}
+.review-stars{display:flex;gap:2px}
+.rs{width:12px;height:12px;background:var(--orange);border-radius:2px}
+.review p{font-size:0.82rem;color:var(--gray-500);line-height:1.55}
+.workshop-strip{margin-top:1.25rem;background:var(--blue-light);border-radius:var(--radius-sm);padding:1rem 1.1rem;display:flex;gap:0.75rem;align-items:flex-start;border:1px solid #B5D4F4}
+.workshop-strip svg{width:20px;height:20px;stroke:var(--blue);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:1px}
+.workshop-strip p{font-size:0.82rem;color:#1240A8;line-height:1.55}
+.workshop-strip strong{font-weight:700}
+
+/* FORM */
+.form-sec{padding:5rem 5%;background:var(--blue);position:relative;overflow:hidden}
+.form-sec::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.05)}
+.form-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;position:relative;z-index:1}
+.form-left h2{color:var(--white);margin-bottom:0.75rem}
+.form-left p{color:rgba(255,255,255,0.75);font-size:1rem;line-height:1.7;margin-bottom:2rem}
+.contact-block{display:flex;flex-direction:column;gap:0.85rem}
+.citem{display:flex;align-items:center;gap:0.75rem;color:rgba(255,255,255,0.9);font-size:0.92rem}
+.citem svg{width:18px;height:18px;stroke:rgba(255,255,255,0.7);fill:none;stroke-width:1.5;flex-shrink:0}
+.hours-note{margin-top:1.5rem;background:rgba(255,255,255,0.1);border-radius:var(--radius-sm);padding:1rem 1.1rem;border:1px solid rgba(255,255,255,0.15)}
+.hours-note p{font-size:0.82rem;color:rgba(255,255,255,0.75);line-height:1.55}
+.hours-note strong{color:var(--white)}
+
+.form-box{background:var(--white);border-radius:var(--radius-lg);padding:2rem 2.25rem}
+.form-title{font-size:1.2rem;font-weight:800;color:var(--gray-900);margin-bottom:0.4rem}
+.form-subtitle{font-size:0.88rem;color:var(--gray-500);margin-bottom:1.5rem}
+.type-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin-bottom:1.75rem}
+.type-btn{padding:0.7rem 0.5rem;border-radius:var(--radius-sm);border:2px solid var(--gray-200);background:var(--gray-50);color:var(--gray-600);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.82rem;font-weight:600;cursor:pointer;text-align:center;transition:all 0.18s;line-height:1.3}
+.type-btn.active{border-color:var(--blue);background:var(--blue-light);color:var(--blue-dark)}
+.type-btn:hover:not(.active){border-color:var(--blue);color:var(--blue)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;margin-bottom:0.85rem}
+.fg{display:flex;flex-direction:column;gap:0.35rem;margin-bottom:0.85rem}
+.fg label{font-size:0.8rem;font-weight:600;color:var(--gray-700);letter-spacing:0.01em}
+.fg input,.fg select,.fg textarea{width:100%;padding:0.75rem 1rem;border:1.5px solid var(--gray-300);border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:0.95rem;color:var(--gray-900);background:var(--white);outline:none;transition:border-color 0.18s;-webkit-appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,86,219,0.12)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--gray-300)}
+.fg textarea{resize:vertical;min-height:80px}
+.fg select option{background:white;color:var(--gray-900)}
+.form-check{display:flex;align-items:flex-start;gap:0.6rem;margin-bottom:1.25rem}
+.form-check input[type=checkbox]{width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:var(--blue)}
+.form-check label{font-size:0.82rem;color:var(--gray-500);line-height:1.5}
+.submit-btn{width:100%;padding:1rem;background:var(--blue);color:var(--white);border:none;border-radius:var(--radius-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.18s;display:flex;align-items:center;justify-content:center;gap:0.5rem}
+.submit-btn:hover{background:var(--blue-dark);transform:translateY(-1px)}
+.submit-btn svg{width:18px;height:18px;stroke:white;fill:none;stroke-width:2}
+.form-guarantee{display:flex;align-items:center;gap:0.5rem;justify-content:center;margin-top:0.85rem;font-size:0.78rem;color:var(--gray-400)}
+.form-guarantee svg{width:14px;height:14px;stroke:var(--gray-400);fill:none;stroke-width:2;flex-shrink:0}
+
+/* FOOTER */
+footer{background:var(--gray-900);color:rgba(255,255,255,0.7);padding:2.5rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:0.85rem}
+.footer-logo{font-weight:800;font-size:1.1rem;color:var(--white)}
+.footer-logo span{color:#60A5FA}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.8rem}
+.footer-links a:hover{color:var(--white)}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .hero-inner{grid-template-columns:1fr}.hero-inner .hero-card{display:none}
+  .services-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr 1fr;row-gap:2rem}.steps-grid::before{display:none}
+  .why-inner{grid-template-columns:1fr}
+  .form-inner{grid-template-columns:1fr}
+  .form-left{display:none}
+  .frow{grid-template-columns:1fr}
+  footer{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#" class="logo">Auto<span>Komis</span> Pro</a>
+  <div class="nav-links">
+    <a href="#uslugi">Usługi</a>
+    <a href="#jak">Jak działamy</a>
+    <a href="#opinie">Zaufanie</a>
+    <a href="#formularz" class="nav-btn">Wyślij zlecenie</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="hero-badge-dot"></span> Warszawa — działamy od 2016</div>
+      <h1>Kup lub sprzedaj auto<br><strong>bez stresu i ryzyka</strong></h1>
+      <p class="hero-desc">Komis samochodowy z własnym warsztatem diagnostycznym. Każde auto sprawdzamy dokładnie zanim trafi do Ciebie lub na sprzedaż.</p>
+      <div class="hero-btns">
+        <a href="#formularz" class="btn btn-blue">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Wyślij zlecenie
+        </a>
+        <a href="#jak" class="btn btn-ghost">Jak to działa?</a>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item">
+          <svg fill="none" stroke="#0E7C41" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Bezpłatna wycena
+        </div>
+        <div class="trust-sep"></div>
+        <div class="trust-item">
+          <svg fill="none" stroke="#0E7C41" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Odpowiedź w 24h
+        </div>
+        <div class="trust-sep"></div>
+        <div class="trust-item">
+          <svg fill="none" stroke="#0E7C41" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Własny warsztat
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="card-header">
+        <span class="card-header-title">Dostępne teraz</span>
+        <span class="badge-green">Sprawdzone</span>
+      </div>
+      <div class="car-list">
+        <div class="car-item">
+          <div class="car-ico"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v9a2 2 0 01-2 2h-2M14 17a3 3 0 11-6 0 3 3 0 016 0"/></svg></div>
+          <div class="car-info">
+            <div class="car-name">Volvo XC60 D4 AWD</div>
+            <div class="car-meta">2020 · 68 000 km · Automat</div>
+          </div>
+          <div class="car-price">119 900 zł</div>
+        </div>
+        <div class="car-item">
+          <div class="car-ico"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v9a2 2 0 01-2 2h-2M14 17a3 3 0 11-6 0 3 3 0 016 0"/></svg></div>
+          <div class="car-info">
+            <div class="car-name">BMW 320d xDrive</div>
+            <div class="car-meta">2021 · 52 000 km · Diesel</div>
+          </div>
+          <div class="car-price">134 500 zł</div>
+        </div>
+        <div class="car-item">
+          <div class="car-ico"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v9a2 2 0 01-2 2h-2M14 17a3 3 0 11-6 0 3 3 0 016 0"/></svg></div>
+          <div class="car-info">
+            <div class="car-name">Toyota Corolla Hybrid</div>
+            <div class="car-meta">2022 · 31 000 km · Hybryda</div>
+          </div>
+          <div class="car-price">98 000 zł</div>
+        </div>
+      </div>
+      <div class="card-stats">
+        <div class="cstat"><div class="cstat-num">350+</div><div class="cstat-lbl">aut w komisie</div></div>
+        <div class="cstat"><div class="cstat-num">100%</div><div class="cstat-lbl">sprawdzonych</div></div>
+        <div class="cstat"><div class="cstat-num">8 lat</div><div class="cstat-lbl">doświadczenia</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USŁUGI -->
+<section id="uslugi" class="services">
+  <div class="section-head">
+    <div class="section-tag">Nasze usługi</div>
+    <h2>Wszystko w jednym miejscu</h2>
+    <p class="section-sub">Komis, pośrednictwo i diagnostyka pod jednym dachem — z własnym warsztatem, który gwarantuje rzetelność.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z"/></svg></div>
+      <h3>Komis samochodowy</h3>
+      <p>Przyjmujemy Twoje auto w komis i zajmujemy się całym procesem — od wyceny po finalizację. Ty czekasz, my działamy.</p>
+      <a href="#formularz" class="svc-link">Wystaw auto <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+    <div class="svc">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+      <h3>Poszukiwanie auta</h3>
+      <p>Podaj kryteria, a my znajdziemy najlepsze oferty z całego rynku. Każde auto sprawdzimy w warsztacie przed pokazaniem Tobie.</p>
+      <a href="#formularz" class="svc-link">Zlecam poszukiwanie <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+    <div class="svc">
+      <div class="svc-icon"><svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></div>
+      <h3>Diagnostyka przed zakupem</h3>
+      <p>Masz upatrzone auto? Sprawdzimy je kompleksowo — mechanika, elektronika, lakier — i dostarczymy pisemny raport.</p>
+      <a href="#formularz" class="svc-link">Zamów diagnostykę <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- KROKI -->
+<section id="jak" class="steps-sec">
+  <div class="steps-inner">
+    <div class="section-head" style="margin-bottom:0">
+      <div class="section-tag">Jak działamy</div>
+      <h2>Cztery proste kroki</h2>
+      <p class="section-sub">Prosty, transparentny proces — od formularza do kluczyków w dłoni.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-item done">
+        <div class="step-circle">1</div>
+        <h4>Wypełniasz formularz</h4>
+        <p>Online, w 5 minut. Opisujesz czego szukasz lub co chcesz sprzedać.</p>
+        <span class="step-badge">5 min</span>
+      </div>
+      <div class="step-item done">
+        <div class="step-circle">2</div>
+        <h4>Dzwonimy do Ciebie</h4>
+        <p>W ciągu 24h kontaktujemy się, ustalamy szczegóły i warunki współpracy.</p>
+        <span class="step-badge">Do 24h</span>
+      </div>
+      <div class="step-item done">
+        <div class="step-circle">3</div>
+        <h4>Szukamy / wystawiamy</h4>
+        <p>Aktywnie działamy — poszukujemy lub promujemy Twoje auto na wszystkich platformach.</p>
+        <span class="step-badge">Aktywnie</span>
+      </div>
+      <div class="step-item done">
+        <div class="step-circle">4</div>
+        <h4>Diagnoza i finalizacja</h4>
+        <p>Pełna diagnostyka w warsztacie i bezpieczne zamknięcie transakcji z pomocą formalno-prawną.</p>
+        <span class="step-badge">Gwarancja</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DLACZEGO MY + OPINIE -->
+<section id="opinie" class="why">
+  <div class="why-inner">
+    <div>
+      <div class="section-tag">Dlaczego my</div>
+      <h2>Kupujesz z głową,<br>nie ze strachem</h2>
+      <p class="section-sub" style="margin-bottom:0">Łączymy doświadczenie komisanta z warsztatem diagnostycznym — to rzadkość na rynku.</p>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+          <div>
+            <h4>Własny warsztat — zero ukrytych wad</h4>
+            <p>Geometria, komputer, pomiar lakieru, test podwozia. Pełna diagnostyka, nie tylko "oględziny".</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></div>
+          <div>
+            <h4>Pełna przejrzystość ceny</h4>
+            <p>Prowizja ustalana z góry, przed zleceniem. Płacisz wyłącznie za skuteczną transakcję.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
+          <div>
+            <h4>Bezpieczne finalizowanie</h4>
+            <p>Pomagamy w formalnościach, umowie i przeniesieniu własności. Koniec ze stresem papierkowym.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-item-icon"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <div>
+            <h4>Szybko i konkretnie</h4>
+            <p>Kontakt w 24h od formularza, średni czas realizacji zlecenia poszukiwania: 7–14 dni.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="why-panel">
+        <div class="rating-row">
+          <div class="stars">
+            <div class="star"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div class="star"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div class="star"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div class="star"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+            <div class="star"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          </div>
+          <div>
+            <div class="rating-num">4.9</div>
+            <div class="rating-sub">na podstawie 180 opinii</div>
+          </div>
+        </div>
+        <div class="review-list">
+          <div class="review">
+            <div class="review-top">
+              <span class="reviewer">Marek K., 62 lata</span>
+              <div class="review-stars"><div class="rs"></div><div class="rs"></div><div class="rs"></div><div class="rs"></div><div class="rs"></div></div>
+            </div>
+            <p>Pierwszy raz korzystałem z komisanta i nie wiedziałem czego się spodziewać. Wszystko wytłumaczyli krok po kroku, żadnego pośpiechu. Auto sprzedane w 10 dni.</p>
+          </div>
+          <div class="review">
+            <div class="review-top">
+              <span class="reviewer">Kasia i Tomek, 34 lata</span>
+              <div class="review-stars"><div class="rs"></div><div class="rs"></div><div class="rs"></div><div class="rs"></div><div class="rs"></div></div>
+            </div>
+            <p>Zleciliśmy znalezienie rodzinnego SUV-a. Po tygodniu mieliśmy do wyboru trzy sprawdzone opcje z raportem warsztatu. Świetna usługa!</p>
+          </div>
+          <div class="review">
+            <div class="review-top">
+              <span class="reviewer">Łukasz W., 27 lat</span>
+              <div class="review-stars"><div class="rs"></div><div class="rs"></div><div class="rs"></div><div class="rs"></div><div class="rs"></div></div>
+            </div>
+            <p>Diagnostyka przed zakupem uratowała mnie od kupna powypadkówki. Raport był super szczegółowy. Polecam każdemu kto nie zna się na mechanice.</p>
+          </div>
+        </div>
+        <div class="workshop-strip">
+          <svg viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <p><strong>Własny warsztat wielostanowiskowy</strong> — diagnostyka komputerowa, pomiar lakieru, geometria, ocena podwozia i test jazdy próbnej.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARZ -->
+<section id="formularz" class="form-sec">
+  <div class="form-inner">
+    <div class="form-left">
+      <div class="section-tag" style="background:rgba(255,255,255,0.15);color:white">Kontakt</div>
+      <h2>Zacznijmy<br>współpracę</h2>
+      <p>Wypełnij formularz lub zadzwoń bezpośrednio. Oddzwaniamy w ciągu jednego dnia roboczego.</p>
+      <div class="contact-block">
+        <div class="citem"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg> +48 500 000 000</div>
+        <div class="citem"><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg> kontakt@autokomispro.pl</div>
+        <div class="citem"><svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg> ul. Motoryzacyjna 12, Warszawa</div>
+      </div>
+      <div class="hours-note">
+        <p><strong>Godziny pracy:</strong><br>Poniedziałek–Piątek: 8:00–18:00<br>Sobota: 9:00–14:00<br>Niedziela: nieczynne</p>
+      </div>
+    </div>
+
+    <div class="form-box">
+      <div class="form-title">Wyślij zlecenie</div>
+      <div class="form-subtitle">Wybierz co Cię interesuje i wypełnij formularz</div>
+
+      <div class="type-selector">
+        <button class="type-btn active" onclick="selectType(this,'szukam')">Szukam auta</button>
+        <button class="type-btn" onclick="selectType(this,'sprzedaje')">Sprzedaję auto</button>
+        <button class="type-btn" onclick="selectType(this,'diagnostyka')">Diagnostyka</button>
+      </div>
+
+      <div id="form-szukam">
+        <div class="frow">
+          <div class="fg"><label>Imię i nazwisko *</label><input type="text" placeholder="Jan Kowalski"></div>
+          <div class="fg"><label>Telefon *</label><input type="tel" placeholder="500 000 000"></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Marka</label>
+            <select><option value="">Dowolna</option><option>BMW</option><option>Mercedes</option><option>Audi</option><option>Volkswagen</option><option>Toyota</option><option>Volvo</option><option>Inne</option></select>
+          </div>
+          <div class="fg"><label>Rocznik</label><input type="text" placeholder="np. 2019–2022"></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Budżet (zł)</label><input type="text" placeholder="np. do 80 000 zł"></div>
+          <div class="fg"><label>Rodzaj paliwa</label>
+            <select><option value="">Dowolne</option><option>Benzyna</option><option>Diesel</option><option>Hybryda</option><option>Elektryczny</option></select>
+          </div>
+        </div>
+        <div class="fg"><label>Dodatkowe oczekiwania</label><textarea placeholder="Skrzynia automatyczna, niski przebieg, konkretne wyposażenie..."></textarea></div>
+      </div>
+
+      <div id="form-sprzedaje" style="display:none">
+        <div class="frow">
+          <div class="fg"><label>Imię i nazwisko *</label><input type="text" placeholder="Jan Kowalski"></div>
+          <div class="fg"><label>Telefon *</label><input type="tel" placeholder="500 000 000"></div>
+        </div>
+        <div class="fg"><label>Marka i model *</label><input type="text" placeholder="np. BMW 3 Series 320d Touring"></div>
+        <div class="frow">
+          <div class="fg"><label>Rok produkcji</label><input type="text" placeholder="np. 2019"></div>
+          <div class="fg"><label>Przebieg (km)</label><input type="text" placeholder="np. 85 000 km"></div>
+        </div>
+        <div class="frow">
+          <div class="fg"><label>Oczekiwana cena</label><input type="text" placeholder="np. 75 000 zł"></div>
+          <div class="fg"><label>Stan</label>
+            <select><option value="">Wybierz</option><option>Bardzo dobry</option><option>Dobry</option><option>Wymaga naprawy</option></select>
+          </div>
+        </div>
+        <div class="fg"><label>Uwagi (opcjonalnie)</label><textarea placeholder="Historia serwisowa, wyposażenie, znane usterki..."></textarea></div>
+      </div>
+
+      <div id="form-diagnostyka" style="display:none">
+        <div class="frow">
+          <div class="fg"><label>Imię i nazwisko *</label><input type="text" placeholder="Jan Kowalski"></div>
+          <div class="fg"><label>Telefon *</label><input type="tel" placeholder="500 000 000"></div>
+        </div>
+        <div class="fg"><label>Pojazd do sprawdzenia *</label><input type="text" placeholder="np. Volvo XC60 2020, diesel, 60 000 km"></div>
+        <div class="fg"><label>Lokalizacja pojazdu</label><input type="text" placeholder="np. Warszawa Mokotów / możliwość dowozu"></div>
+        <div class="fg"><label>Preferowany termin</label><input type="text" placeholder="np. ten tydzień, środa lub czwartek"></div>
+        <div class="fg"><label>Link do ogłoszenia (opcjonalnie)</label><input type="url" placeholder="https://otomoto.pl/..."></div>
+      </div>
+
+      <div class="form-check">
+        <input type="checkbox" id="zgoda">
+        <label for="zgoda">Wyrażam zgodę na przetwarzanie moich danych osobowych w celu realizacji zlecenia, zgodnie z polityką prywatności.</label>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm(this)">
+        <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Wyślij zlecenie
+      </button>
+      <div class="form-guarantee">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Bezpłatna konsultacja · Odpowiedź w 24h · Brak zobowiązań
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Auto<span>Komis</span> Pro</div>
+  <div>© 2025 AutoKomis Pro — Warszawa</div>
+  <div class="footer-links">
+    <a href="#">Polityka prywatności</a>
+    <a href="#">Regulamin</a>
+    <a href="#">Kontakt</a>
+  </div>
+</footer>
+
+<script>
+function selectType(btn, type) {
+  document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['szukam','sprzedaje','diagnostyka'].forEach(t => {
+    document.getElementById('form-'+t).style.display = t===type ? 'block' : 'none';
+  });
+}
+function submitForm(btn) {
+  btn.innerHTML = '<svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Wysłano! Oddzwonimy w ciągu 24h';
+  btn.style.background = '#0E7C41';
+  setTimeout(() => {
+    btn.innerHTML = '<svg width="18" height="18" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Wyślij zlecenie';
+    btn.style.background = '';
+  }, 4000);
+}
+</script>
+</body>
+</html>
