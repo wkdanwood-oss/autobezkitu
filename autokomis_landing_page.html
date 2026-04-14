@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoKomis Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0E0F0C;
+    --offwhite: #F5F2EA;
+    --cream: #EDE9DE;
+    --accent: #C8A84B;
+    --accent-dark: #9B7E2E;
+    --gray-mid: #5F5E5A;
+    --gray-light: #B4B2A9;
+    --red: #C63C2D;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--offwhite);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(14,15,12,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,168,75,0.15);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.3rem;
+    letter-spacing: 0.04em;
+    color: var(--offwhite);
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gray-light);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--black) !important;
+    padding: 0.55rem 1.3rem;
+    border-radius: 2px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-cta:hover { background: var(--accent-dark) !important; color: var(--offwhite) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(200,168,75,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-bg-text {
+    position: absolute;
+    right: -2rem; bottom: -3rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(8rem, 18vw, 20rem);
+    color: rgba(200,168,75,0.04);
+    letter-spacing: -0.05em;
+    user-select: none;
+    line-height: 1;
+  }
+  .hero-content { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 2rem; height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    color: var(--offwhite);
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--gray-light);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--black);
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+    border: none;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--offwhite);
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 0.95rem;
+    border: 1px solid rgba(245,242,234,0.25);
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid rgba(200,168,75,0.2);
+    margin-top: 3rem;
+    max-width: 480px;
+  }
+  .stat {
+    padding: 1.2rem 1.5rem;
+    border-right: 1px solid rgba(200,168,75,0.2);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-mid);
+  }
+
+  /* hero visual panel */
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; justify-content: center; align-items: center;
+    padding-left: 3rem;
+  }
+  .hero-card {
+    background: rgba(245,242,234,0.04);
+    border: 1px solid rgba(200,168,75,0.2);
+    border-radius: 4px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 2rem; right: 2rem; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .car-icon {
+    width: 100%; height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .car-icon svg { width: 220px; opacity: 0.9; }
+  .card-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .card-checks { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .card-checks li {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.88rem; color: var(--gray-light);
+  }
+  .check-dot {
+    width: 18px; height: 18px; flex-shrink: 0;
+    background: rgba(200,168,75,0.15);
+    border: 1px solid rgba(200,168,75,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .check-dot::after {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 1.5rem; height: 1px;
+    background: var(--accent);
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--gray-light);
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── USŁUGI ─── */
+  .uslugi { background: var(--black); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(200,168,75,0.1);
+    border: 1px solid rgba(200,168,75,0.1);
+    margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .service-card:hover { background: rgba(200,168,75,0.05); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: rgba(200,168,75,0.12);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: rgba(200,168,75,0.1);
+    border: 1px solid rgba(200,168,75,0.25);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .service-icon svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .service-desc { font-size: 0.9rem; color: var(--gray-light); line-height: 1.7; }
+
+  /* ─── JAK DZIAŁAMY ─── */
+  .jak-dzialamy { background: rgba(200,168,75,0.03); border-top: 1px solid rgba(200,168,75,0.08); border-bottom: 1px solid rgba(200,168,75,0.08); }
+  .steps { display: flex; flex-direction: column; gap: 0; margin-top: 3rem; }
+  .step {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(245,242,234,0.06);
+    align-items: start;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(200,168,75,0.2);
+    line-height: 1;
+    text-align: center;
+  }
+  .step-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .step-content p { font-size: 0.9rem; color: var(--gray-light); line-height: 1.7; max-width: 600px; }
+  .step-tag {
+    display: inline-block;
+    margin-top: 0.75rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(200,168,75,0.1);
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  /* ─── DLACZEGO MY ─── */
+  .why { background: var(--black); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 3rem;
+  }
+  .why-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .why-item {
+    display: flex; gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(245,242,234,0.06);
+    border-radius: 2px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .why-item:hover { border-color: rgba(200,168,75,0.3); background: rgba(200,168,75,0.03); }
+  .why-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(200,168,75,0.1);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why-icon svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .why-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .why-item p { font-size: 0.85rem; color: var(--gray-light); line-height: 1.6; }
+
+  .why-visual {
+    position: relative;
+    background: rgba(200,168,75,0.04);
+    border: 1px solid rgba(200,168,75,0.15);
+    border-radius: 4px;
+    padding: 2.5rem;
+    overflow: hidden;
+  }
+  .why-visual::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 20%; right: 20%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .trust-badge {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 1rem; padding: 1rem 0;
+  }
+  .trust-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .trust-text {
+    font-size: 1rem;
+    color: var(--gray-light);
+    max-width: 240px;
+    line-height: 1.6;
+  }
+  .trust-divider {
+    width: 40px; height: 1px;
+    background: rgba(200,168,75,0.4);
+    margin: 0.5rem auto;
+  }
+  .workshop-badge {
+    margin-top: 2rem;
+    background: rgba(200,168,75,0.08);
+    border: 1px solid rgba(200,168,75,0.2);
+    border-radius: 2px;
+    padding: 1rem 1.25rem;
+    display: flex; gap: 0.75rem; align-items: center;
+  }
+  .workshop-badge svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.5; flex-shrink: 0; }
+  .workshop-badge p { font-size: 0.82rem; color: var(--gray-light); line-height: 1.5; }
+  .workshop-badge strong { color: var(--offwhite); }
+
+  /* ─── FORMULARZ ─── */
+  .formularz {
+    background: var(--offwhite);
+    color: var(--black);
+  }
+  .formularz .section-label { color: var(--accent-dark); }
+  .formularz .section-label::before { background: var(--accent-dark); }
+  .formularz h2 { color: var(--black); }
+  .formularz .section-sub { color: #5F5E5A; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+  .form-info h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 700;
+    margin-bottom: 1rem; color: var(--black);
+  }
+  .form-info p { font-size: 0.9rem; color: var(--gray-mid); line-height: 1.7; margin-bottom: 2rem; }
+  .contact-details { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-item {
+    display: flex; gap: 0.75rem; align-items: center;
+    font-size: 0.88rem; color: #3a3a38;
+  }
+  .contact-item svg { width: 16px; height: 16px; stroke: var(--accent-dark); fill: none; stroke-width: 1.5; flex-shrink: 0; }
+  .form-box {
+    background: var(--black);
+    padding: 2.5rem;
+    border-radius: 4px;
+    border: 1px solid rgba(200,168,75,0.15);
+    position: relative;
+  }
+  .form-box::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 15%; right: 15%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .form-tabs {
+    display: flex; gap: 0; margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(200,168,75,0.15);
+  }
+  .tab-btn {
+    flex: 1;
+    background: none; border: none;
+    color: var(--gray-mid);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-btn:hover { color: var(--offwhite); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-group label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(245,242,234,0.04);
+    border: 1px solid rgba(200,168,75,0.2);
+    border-radius: 2px;
+    padding: 0.75rem 1rem;
+    color: var(--offwhite);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(245,242,234,0.2); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group select option { background: var(--black); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-note { font-size: 0.75rem; color: var(--gray-mid); margin-bottom: 1.25rem; line-height: 1.5; }
+  .form-submit {
+    width: 100%;
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    padding: 1rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .form-submit:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: rgba(200,168,75,0.04);
+    border-top: 1px solid rgba(200,168,75,0.1);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--offwhite);
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--gray-mid);
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.8rem; color: var(--gray-mid); text-decoration: none; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; }
+    .hero-visual { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; }
+    .hero-stats { grid-template-columns: repeat(3,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Auto<span>Komis</span> Pro</div>
+  <div class="nav-links">
+    <a href="#uslugi">Usługi</a>
+    <a href="#jak-dzialamy">Jak działamy</a>
+    <a href="#dlaczego">Dlaczego my</a>
+    <a href="#formularz" class="nav-cta">Wyślij zlecenie</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Twój zaufany partner motoryzacyjny</div>
+    <h1>Kupuj i sprzedawaj<br>auta <em>bez ryzyka</em></h1>
+    <p class="hero-desc">Komis, pośrednictwo i profesjonalna diagnostyka w jednym miejscu. Każde auto sprawdzamy w naszym warsztacie — zanim trafi do Ciebie lub do sprzedaży.</p>
+    <div class="hero-buttons">
+      <a href="#formularz" class="btn-primary">Wyślij zlecenie</a>
+      <a href="#jak-dzialamy" class="btn-outline">Jak działamy</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">350+</div>
+        <div class="stat-label">Aut w komisie</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Sprawdzonych</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8 lat</div>
+        <div class="stat-label">Doświadczenia</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="car-icon">
+        <svg viewBox="0 0 220 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="45" width="180" height="38" rx="4" fill="#C8A84B" opacity="0.08" stroke="#C8A84B" stroke-width="1"/>
+          <path d="M35 45 L55 20 L160 20 L185 45" stroke="#C8A84B" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+          <rect x="58" y="24" width="45" height="20" rx="2" fill="rgba(200,168,75,0.08)" stroke="#C8A84B" stroke-width="0.8"/>
+          <rect x="110" y="24" width="45" height="20" rx="2" fill="rgba(200,168,75,0.08)" stroke="#C8A84B" stroke-width="0.8"/>
+          <circle cx="65" cy="85" r="12" fill="none" stroke="#C8A84B" stroke-width="1.5"/>
+          <circle cx="65" cy="85" r="5" fill="rgba(200,168,75,0.3)"/>
+          <circle cx="155" cy="85" r="12" fill="none" stroke="#C8A84B" stroke-width="1.5"/>
+          <circle cx="155" cy="85" r="5" fill="rgba(200,168,75,0.3)"/>
+          <line x1="30" y1="65" x2="50" y2="65" stroke="#C8A84B" stroke-width="0.8" opacity="0.5"/>
+          <line x1="165" y1="65" x2="185" y2="65" stroke="#C8A84B" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="170" cy="42" r="3" fill="#C8A84B" opacity="0.6"/>
+          <circle cx="50" cy="42" r="3" fill="#C8A84B" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="card-tag">Aktualne zlecenie</div>
+      <div class="card-title">BMW 3 Series — poszukiwanie</div>
+      <ul class="card-checks">
+        <li><span class="check-dot"></span>Rocznik 2019–2022, diesel</li>
+        <li><span class="check-dot"></span>Budżet do 120 000 zł</li>
+        <li><span class="check-dot"></span>Diagnoza w warsztacie własnym</li>
+        <li><span class="check-dot"></span>Historia serwisowa potwierdzona</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hero-bg-text">AUTO</div>
+</section>
+
+<!-- USŁUGI -->
+<section id="uslugi" class="uslugi">
+  <div class="section-label">Czym się zajmujemy</div>
+  <h2>Trzy usługi,<br>jeden sprawdzony adres</h2>
+  <p class="section-sub">Od komisowej sprzedaży Twojego auta, przez znajdowanie wymarzonego pojazdu, po pełną diagnostykę przed zakupem.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="service-title">Komis samochodowy</div>
+      <p class="service-desc">Przyjmujemy Twoje auto w komis i zajmujemy się całym procesem sprzedaży — wyceną, ogłoszeniami, prezentacją i negocjacjami z kupującymi. Ty nie musisz robić nic.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+      </div>
+      <div class="service-title">Poszukiwanie auta</div>
+      <p class="service-desc">Powiedz nam jakiego auta szukasz, a my znajdziemy najlepsze oferty z rynku. Każdy pojazd przed przedstawieniem Tobie sprawdzamy w naszym autoryzowanym warsztacie.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M14.5 10c-.83 0-1.5-.67-1.5-1.5v-5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5z"/><path d="M20.5 10H19V8.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/><path d="M9.5 14c.83 0 1.5.67 1.5 1.5v5c0 .83-.67 1.5-1.5 1.5S8 21.33 8 20.5v-5c0-.83.67-1.5 1.5-1.5z"/><path d="M3.5 14H5v1.5c0 .83-.67 1.5-1.5 1.5S2 16.33 2 15.5 2.67 14 3.5 14z"/><path d="M14 14.5c0-.83.67-1.5 1.5-1.5h5c.83 0 1.5.67 1.5 1.5s-.67 1.5-1.5 1.5h-5c-.83 0-1.5-.67-1.5-1.5z"/><path d="M15.5 19H14v1.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/><path d="M10 9.5C10 8.67 9.33 8 8.5 8h-5C2.67 8 2 8.67 2 9.5S2.67 11 3.5 11h5c.83 0 1.5-.67 1.5-1.5z"/><path d="M8.5 5H10V3.5C10 2.67 9.33 2 8.5 2S7 2.67 7 3.5 7.67 5 8.5 5z"/></svg>
+      </div>
+      <div class="service-title">Diagnostyka przed zakupem</div>
+      <p class="service-desc">Masz upatrzone auto? Sprawdzimy je dokładnie w naszym warsztacie — mechanicznie, elektronicznie i lakierniczo. Dostaniesz pełny raport i spokój ducha.</p>
+    </div>
+  </div>
+</section>
+
+<!-- JAK DZIAŁAMY -->
+<section id="jak-dzialamy" class="jak-dzialamy">
+  <div class="section-label">Proces współpracy</div>
+  <h2>Jak to działa?</h2>
+  <p class="section-sub">Prosty, transparentny proces — bez ukrytych kosztów i niepotrzebnego stresu.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h3>Wypełniasz formularz online</h3>
+        <p>Opisz czego szukasz (lub co chcesz sprzedać): marka, model, rok, budżet, oczekiwania. Im więcej szczegółów, tym lepiej dopasujemy ofertę.</p>
+        <span class="step-tag">5 minut</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h3>Kontaktujemy się z Tobą</h3>
+        <p>W ciągu 24 godzin dzwonimy lub piszemy, by omówić szczegóły zlecenia. Ustalamy zakres pracy, warunki prowizji i harmonogram.</p>
+        <span class="step-tag">Do 24h</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h3>Szukamy / wystawiamy auto</h3>
+        <p>Aktywnie poszukujemy pojazdów spełniających Twoje kryteria lub wystawiamy Twoje auto z profesjonalnymi zdjęciami i opisem na wszystkich platformach.</p>
+        <span class="step-tag">Aktywny proces</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h3>Diagnoza i finalizacja</h3>
+        <p>Każdy pojazd przeznaczony do zakupu trafia do naszego warsztatu na pełną diagnostykę. Po zatwierdzeniu przez Ciebie — finalizujemy transakcję i zajmujemy się formalnościami.</p>
+        <span class="step-tag">Gwarancja rzetelności</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DLACZEGO MY -->
+<section id="dlaczego" class="why">
+  <div class="section-label">Nasza przewaga</div>
+  <h2>Dlaczego klienci<br>nam ufają?</h2>
+  <p class="section-sub">Łączymy kompetencje komisu z profesjonalnym zapleczem warsztatowym — coś, czego brakuje większości pośredników.</p>
+
+  <div class="why-grid">
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <div>
+          <h4>Własny warsztat diagnostyczny</h4>
+          <p>Każde auto sprawdzamy na miejscu — geometria, komputer, lakiernictwo, mechanika. Brak ukrytych wad.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+        </div>
+        <div>
+          <h4>Pełna transparentność</h4>
+          <p>Dostajesz szczegółowy raport z diagnostyki i historię pojazdu. Żadnych niespodzianek po zakupie.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <h4>Szybka realizacja</h4>
+          <p>Kontaktujemy się w 24h, a średni czas realizacji zlecenia poszukiwania to 7–14 dni roboczych.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        </div>
+        <div>
+          <h4>Jasne warunki prowizji</h4>
+          <p>Prowizja ustalana przed zleceniem, bez ukrytych opłat. Płacisz tylko za skuteczną transakcję.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual">
+      <div class="trust-badge">
+        <div class="trust-number">98%</div>
+        <div class="trust-divider"></div>
+        <div class="trust-text">klientów poleca nas znajomym i wraca przy kolejnym zakupie</div>
+      </div>
+      <div class="workshop-badge">
+        <svg viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <p><strong>Własny warsztat wielostanowiskowy</strong> — diagnostyka komputerowa, pomiar grubości lakieru, test geometrii, ocena podwozia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULARZ -->
+<section id="formularz" class="formularz">
+  <div class="section-label">Wyślij zlecenie</div>
+  <h2>Zacznij współpracę</h2>
+  <p class="section-sub">Wybierz typ zlecenia, wypełnij formularz — skontaktujemy się z Tobą w ciągu 24 godzin.</p>
+
+  <div class="form-grid">
+    <div class="form-info">
+      <h3>Masz pytania przed wysłaniem?</h3>
+      <p>Zadzwoń lub napisz — chętnie omówimy szczegóły i dobierzemy najlepszy wariant współpracy do Twojej sytuacji.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          +48 500 000 000
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          kontakt@autokomispro.pl
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          ul. Motoryzacyjna 12, Warszawa
+        </div>
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Pn–Pt 8:00–18:00, Sb 9:00–14:00
+        </div>
+      </div>
+    </div>
+
+    <div class="form-box">
+      <div class="form-tabs">
+        <button class="tab-btn active" onclick="switchTab('szukam')">Szukam auta</button>
+        <button class="tab-btn" onclick="switchTab('sprzedaje')">Sprzedaję auto</button>
+        <button class="tab-btn" onclick="switchTab('diagnostyka')">Diagnostyka</button>
+      </div>
+
+      <!-- TAB: SZUKAM -->
+      <div id="tab-szukam" class="tab-content active">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Imię i nazwisko*</label>
+            <input type="text" placeholder="Jan Kowalski">
+          </div>
+          <div class="form-group">
+            <label>Telefon*</label>
+            <input type="tel" placeholder="+48 500 000 000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Marka</label>
+            <select>
+              <option value="">Dowolna marka</option>
+              <option>BMW</option><option>Mercedes</option><option>Audi</option><option>Volkswagen</option><option>Toyota</option><option>Volvo</option><option>Inne</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Rocznik (od–do)</label>
+            <input type="text" placeholder="np. 2018–2022">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Budżet (zł)</label>
+            <input type="text" placeholder="np. do 80 000 zł">
+          </div>
+          <div class="form-group">
+            <label>Paliwo</label>
+            <select>
+              <option value="">Dowolne</option>
+              <option>Benzyna</option><option>Diesel</option><option>Hybryda</option><option>Elektryczny</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Dodatkowe wymagania</label>
+          <textarea placeholder="Skrzynia automatyczna, niski przebieg, historia serwisowa..."></textarea>
+        </div>
+        <p class="form-note">* Pola wymagane. Kontaktujemy się w ciągu 24h. Diagnostyka przed zakupem wliczona w usługę.</p>
+        <button class="form-submit">Wyślij zlecenie →</button>
+      </div>
+
+      <!-- TAB: SPRZEDAJĘ -->
+      <div id="tab-sprzedaje" class="tab-content">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Imię i nazwisko*</label>
+            <input type="text" placeholder="Jan Kowalski">
+          </div>
+          <div class="form-group">
+            <label>Telefon*</label>
+            <input type="tel" placeholder="+48 500 000 000">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Marka i model*</label>
+            <input type="text" placeholder="np. BMW 3 Series 320d">
+          </div>
+          <div class="form-group">
+            <label>Rok produkcji</label>
+            <input type="text" placeholder="np. 2019">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Przebieg (km)</label>
+            <input type="text" placeholder="np. 85 000 km">
+          </div>
+          <div class="form-group">
+            <label>Oczekiwana cena</label>
+            <input type="text" placeholder="np. 75 000 zł">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Stan i uwagi</label>
+          <textarea placeholder="Stan techniczny, wyposażenie, historia serwisowa, znane usterki..."></textarea>
+        </div>
+        <p class="form-note">* Pola wymagane. Umówimy bezpłatną wycenę w warsztacie. Prowizja wyłącznie od sprzedaży.</p>
+        <button class="form-submit">Wyślij zlecenie →</button>
+      </div>
+
+      <!-- TAB: DIAGNOSTYKA -->
+      <div id="tab-diagnostyka" class="tab-content">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Imię i nazwisko*</label>
+            <input type="text" placeholder="Jan Kowalski">
+          </div>
+          <div class="form-group">
+            <label>Telefon*</label>
+            <input type="tel" placeholder="+48 500 000 000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Pojazd do sprawdzenia</label>
+          <input type="text" placeholder="np. Volvo XC60 2020, diesel, 60 000 km">
+        </div>
+        <div class="form-group">
+          <label>Lokalizacja pojazdu</label>
+          <input type="text" placeholder="np. Warszawa Mokotów / możliwość dowozu">
+        </div>
+        <div class="form-group">
+          <label>Preferowany termin</label>
+          <input type="text" placeholder="np. ten tydzień, najlepiej środa/czwartek">
+        </div>
+        <div class="form-group">
+          <label>Dodatkowe informacje</label>
+          <textarea placeholder="Link do ogłoszenia, podejrzenia, co chcesz zweryfikować..."></textarea>
+        </div>
+        <p class="form-note">* Pola wymagane. Diagnostyka z raportem od 299 zł. Dojeżdżamy do pojazdu na terenie woj. mazowieckiego.</p>
+        <button class="form-submit">Zamów diagnostykę →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Auto<span>Komis</span> Pro</div>
+  <div class="footer-copy">© 2025 AutoKomis Pro — Twój zaufany partner motoryzacyjny</div>
+  <div class="footer-links">
+    <a href="#">Polityka prywatności</a>
+    <a href="#">Regulamin</a>
+    <a href="#">Kontakt</a>
+  </div>
+</footer>
+
+<script>
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+document.querySelectorAll('.form-submit').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.textContent = 'Wysłano! Skontaktujemy się wkrótce ✓';
+    this.style.background = '#3B6D11';
+    this.style.color = '#EAF3DE';
+    setTimeout(() => {
+      this.textContent = 'Wyślij zlecenie →';
+      this.style.background = '';
+      this.style.color = '';
+    }, 3000);
+  });
+});
+</script>
+</body>
+</html>
